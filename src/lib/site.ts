@@ -31,6 +31,17 @@ export type Release = {
 /** Newest first. Each entry matches a git tag and its GitHub release. */
 export const RELEASES: Release[] = [
   {
+    version: "v2.35",
+    date: "2026-12-22",
+    title: "Security updates",
+    summary: "Updated the libraries Sprintwise is built on, after security fixes were published for them.",
+    items: [
+      "The library that reads CSV files is updated, so a specially made file can't slow the site down.",
+      "Next.js 16.4.6 and the sign-in library are updated with their latest fixes.",
+      "Tools used only for testing and development are updated too. Nothing changes in how Sprintwise works.",
+    ],
+  },
+  {
     version: "v2.34",
     date: "2026-11-12",
     title: "The home page checker has a type too",
