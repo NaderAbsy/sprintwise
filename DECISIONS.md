@@ -2,6 +2,14 @@
 
 One entry per decision: date, decision, options considered, reason. Newest first.
 
+## 2026-12-22 — v2.35: security updates
+
+GitHub showed 40 open Dependabot alerts across 8 packages, up from none in mid-November. `pnpm audit` is clean after this.
+
+- **What reached the live site.** Only papaparse (5.7.1): a crafted CSV with one quoted column and no commas took quadratic time. The sprint upload parses on the server, for signed-in users, with a 1 MB cap; at that size it took about 3.5 seconds on a laptop. The Next.js advisories need `use cache`, Edge routes or self-hosting, none of which apply, but Next is the framework, so it goes to 16.4.6 anyway. The critical Vite one needs a Vite development server open to the network: Vite only runs the unit tests here and is not part of the deployed site.
+- **How.** Dependabot's two grouped updates (#101 production, #102 development) are merged into one branch and tested together; they contain #99 (next), #103 (vite) and #104 (papaparse). Dependabot couldn't fix the indirect ones by itself, so they are overrides in `pnpm-workspace.yaml`: mysql2, effect and cross-spawn (the Prisma CLI, and ESLint for the last), minimatch (ESLint), and tar 8 (a major version, but only the install script of the demo video's voice library uses it, and that script isn't allowed to run). minimatch 3 stays for ESLint 9: the advisories start at 7.4. semver was fixed by refreshing the lockfile.
+- **Left open:** #91, the AI SDK's major version (no alert), and #100, the CI actions (no alert).
+
 ## 2026-11-12 — v2.34: the home checker's type, and the nightly sync's first night
 
 Two items left open after v2.33; the user said "do both".
