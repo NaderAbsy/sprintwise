@@ -271,7 +271,7 @@ export default function Home() {
           />
         </div>
 
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:pt-24 lg:pb-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1fr_1.08fr] lg:gap-8 lg:pt-24 lg:pb-28 xl:grid-cols-[1fr_1.05fr] xl:gap-12">
           <div className="animate-rise">
             <Link
               href="/changelog"

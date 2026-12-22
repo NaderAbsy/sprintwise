@@ -121,3 +121,23 @@ test("the home page checker scores a bug as a project does, and shows what's wor
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test("the home page checker shows its example titles whole, from a small phone to a wide screen (v2.36)", async ({ page }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  const title = main.getByLabel("Story title");
+  for (const width of [320, 375, 640, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    // Windows and Linux scroll bars take room from the page; a Mac's don't, so leave the same room there.
+    await page.evaluate(() => {
+      document.documentElement.style.paddingRight = "";
+      const bar = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.paddingRight = `${Math.max(0, 17 - bar)}px`;
+    });
+    for (const example of ["A vague one", "Getting there", "Ready"]) {
+      await main.getByRole("button", { name: example, exact: true }).click();
+      const hidden = await title.evaluate((input: HTMLInputElement) => input.scrollWidth - input.clientWidth);
+      expect(hidden, `"${example}" at ${width}px`).toBeLessThanOrEqual(0);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+});

@@ -2,6 +2,10 @@
 
 One entry per decision: date, decision, options considered, reason. Newest first.
 
+## 2026-12-22 — v2.36: the home checker's title gets its line back
+
+v2.34 put Type beside the title. In the two-column card that left the title box 133px wide on a desktop and 67px at 1024px, for an example title that needs 187px; phones cut it by a few pixels too. The tests checked that the page didn't scroll sideways, not that the title could be read. The title now takes the full width and Type sits on the line below, with its label beside it, so the card grows by one short line. At 1024px a full-width title was still 12px short, so between 1024px and 1279px the gap between the headline and the card is smaller and the card takes the space (a wider card alone pushed the headline onto a fifth line). The card's side padding is 4px tighter there too: Windows and Linux scroll bars take about 15px of the page, which CI caught and a Mac doesn't show. Options considered: a narrower Type box (still too little room at 1024px, even with Type gone the old column barely fits), or a narrower result column (wraps the nine checks). A test now measures all three example titles at seven widths from 320px to 1440px.
+
 ## 2026-12-22 — v2.35: security updates
 
 GitHub showed 40 open Dependabot alerts across 8 packages, up from none in mid-November. `pnpm audit` is clean after this.

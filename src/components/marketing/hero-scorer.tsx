@@ -50,7 +50,7 @@ export function HeroScorer() {
 
   return (
     <div className="card relative overflow-hidden p-0 shadow-2xl shadow-accent/10">
-      <div className="flex items-center justify-between border-b border-border bg-surface-2/60 px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-border bg-surface-2/60 px-4 py-2.5 lg:px-3 xl:px-4">
         <span className="flex items-center gap-2 text-xs font-medium text-muted">
           <span aria-hidden="true" className="animate-pulse-dot h-2 w-2 rounded-full bg-ready-dot" />
           Live readiness check
@@ -58,8 +58,9 @@ export function HeroScorer() {
         <span className="text-xs text-subtle">Runs in your browser</span>
       </div>
 
-      <div className="grid gap-0 sm:grid-cols-[1fr_15rem]">
-        <div className="space-y-3 p-4">
+      {/* Small laptops (lg) get tighter sides, so the title still fits beside a scroll bar, which takes 15px or so on Windows. */}
+      <div className="grid gap-0 sm:grid-cols-[1fr_15rem] lg:grid-cols-[1fr_14.5rem] xl:grid-cols-[1fr_15rem]">
+        <div className="space-y-3 p-4 lg:px-3 xl:px-4">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Example stories">
             {EXAMPLES.map((ex, i) => (
               <button
@@ -79,34 +80,38 @@ export function HeroScorer() {
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
-            <div>
-              <label htmlFor="hero-title" className="text-xs font-medium text-muted">
-                Story title
-              </label>
-              <input id="hero-title" value={title} onChange={(e) => {
-                  setExample(null);
-                  setTitle(e.target.value);
-                }} className="field mt-1" />
-            </div>
-            <div>
-              <label htmlFor="hero-type" className="text-xs font-medium text-muted">
-                Type
-              </label>
-              <select
-                id="hero-type"
-                value={type}
-                onChange={(e) => {
-                  setExample(null);
-                  setType(e.target.value);
-                }}
-                className="field mt-1 w-24"
-              >
-                {STORY_TYPE_CHOICES.map((choice) => (
-                  <option key={choice}>{choice}</option>
-                ))}
-              </select>
-            </div>
+          <div>
+            <label htmlFor="hero-title" className="text-xs font-medium text-muted">
+              Story title
+            </label>
+            <input
+              id="hero-title"
+              value={title}
+              onChange={(e) => {
+                setExample(null);
+                setTitle(e.target.value);
+              }}
+              className="field mt-1"
+            />
+          </div>
+          {/* On its own line: beside the title, it left too little room to read one on a laptop. */}
+          <div className="flex items-center gap-2">
+            <label htmlFor="hero-type" className="text-xs font-medium text-muted">
+              Type
+            </label>
+            <select
+              id="hero-type"
+              value={type}
+              onChange={(e) => {
+                setExample(null);
+                setType(e.target.value);
+              }}
+              className="field w-24"
+            >
+              {STORY_TYPE_CHOICES.map((choice) => (
+                <option key={choice}>{choice}</option>
+              ))}
+            </select>
           </div>
           <div>
             <label htmlFor="hero-description" className="text-xs font-medium text-muted">
@@ -141,7 +146,7 @@ export function HeroScorer() {
           </div>
         </div>
 
-        <div aria-live="polite" className="flex flex-col border-t border-border bg-surface-2/30 p-4 sm:border-t-0 sm:border-l">
+        <div aria-live="polite" className="flex flex-col border-t border-border bg-surface-2/30 p-4 sm:border-t-0 sm:border-l lg:px-3 xl:px-4">
           <div className="flex items-center gap-3">
             <span className="ring-animate">
               <ScoreRing score={readiness.score} band={readiness.band} size="md" />
