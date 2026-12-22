@@ -31,6 +31,15 @@ export type Release = {
 /** Newest first. Each entry matches a git tag and its GitHub release. */
 export const RELEASES: Release[] = [
   {
+    version: "v2.36",
+    date: "2026-12-22",
+    title: "Room for the title on the home page",
+    summary: "The live checker on the home page shows a story's title whole again.",
+    items: [
+      "On a computer, the title box had shrunk when the Type choice was put beside it, so the first example read \"Make checkout fast a\". The title has its own line again, with Type below it.",
+    ],
+  },
+  {
     version: "v2.35",
     date: "2026-12-22",
     title: "Security updates",

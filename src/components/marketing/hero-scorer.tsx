@@ -79,34 +79,38 @@ export function HeroScorer() {
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
-            <div>
-              <label htmlFor="hero-title" className="text-xs font-medium text-muted">
-                Story title
-              </label>
-              <input id="hero-title" value={title} onChange={(e) => {
-                  setExample(null);
-                  setTitle(e.target.value);
-                }} className="field mt-1" />
-            </div>
-            <div>
-              <label htmlFor="hero-type" className="text-xs font-medium text-muted">
-                Type
-              </label>
-              <select
-                id="hero-type"
-                value={type}
-                onChange={(e) => {
-                  setExample(null);
-                  setType(e.target.value);
-                }}
-                className="field mt-1 w-24"
-              >
-                {STORY_TYPE_CHOICES.map((choice) => (
-                  <option key={choice}>{choice}</option>
-                ))}
-              </select>
-            </div>
+          <div>
+            <label htmlFor="hero-title" className="text-xs font-medium text-muted">
+              Story title
+            </label>
+            <input
+              id="hero-title"
+              value={title}
+              onChange={(e) => {
+                setExample(null);
+                setTitle(e.target.value);
+              }}
+              className="field mt-1"
+            />
+          </div>
+          {/* On its own line: beside the title, it left too little room to read one on a laptop. */}
+          <div className="flex items-center gap-2">
+            <label htmlFor="hero-type" className="text-xs font-medium text-muted">
+              Type
+            </label>
+            <select
+              id="hero-type"
+              value={type}
+              onChange={(e) => {
+                setExample(null);
+                setType(e.target.value);
+              }}
+              className="field w-24"
+            >
+              {STORY_TYPE_CHOICES.map((choice) => (
+                <option key={choice}>{choice}</option>
+              ))}
+            </select>
           </div>
           <div>
             <label htmlFor="hero-description" className="text-xs font-medium text-muted">
