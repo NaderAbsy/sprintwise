@@ -12,12 +12,12 @@ export function isLocalServer(url: string | undefined = process.env.BETTER_AUTH_
 }
 
 /**
- * Switches that exist only for tests (email sign-in, the pretend Jira, canned AI replies). They skip real
+ * Switches that exist only for tests (email sign-in and the pretend Jira). They skip real
  * protections, so they must never be on in a real deploy. Refused on Vercel, and anywhere else unless
  * BETTER_AUTH_URL says the server is local: a copy of this public repository run on another host (Docker, a VPS)
  * with one of them set would otherwise be wide open.
  */
-export function testFlag(name: "ENABLE_TEST_SIGN_IN" | "JIRA_FAKE" | "AI_FAKE_RESPONSES"): boolean {
+export function testFlag(name: "ENABLE_TEST_SIGN_IN" | "JIRA_FAKE"): boolean {
   if (process.env[name] !== "true") return false;
   if (process.env.VERCEL_ENV) throw new Error(`${name} must not be set on a Vercel deploy.`);
   if (!isLocalServer()) {

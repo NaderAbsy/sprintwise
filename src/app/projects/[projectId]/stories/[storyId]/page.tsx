@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { ArrowRight, Pencil } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AiSuggestionPanel } from "@/app/projects/_components/ai-suggestion-panel";
 import { CopyButton, CopyStoryButton } from "@/app/projects/_components/copy-story";
 import { storyAsText } from "@/lib/csv/export";
 import { deleteStory, markCopiedToJira } from "@/app/projects/actions";
@@ -14,9 +13,7 @@ import { RemoveSection } from "@/components/remove-section";
 import { SecondLookList } from "@/components/second-look";
 import { secondLook } from "@/lib/readiness/second-look";
 import { SectionHeader } from "@/components/section-header";
-import { rewriteAsStory, SuggestionSchema } from "@/lib/ai/suggestion";
 import { scoreStory } from "@/lib/readiness/rules";
-import { aiConfigured } from "@/lib/server/ai";
 import { db } from "@/lib/server/db";
 import { requireProject, requireUser } from "@/lib/server/dal";
 import { jiraAccount, jiraConfigured } from "@/lib/server/jira";
@@ -45,10 +42,6 @@ export default async function StoryPage({ params, searchParams }: PageProps<"/pr
   const settings = settingsOf(project);
   const readiness = scoreStory(story, settings);
   const { lines: criteria, fromDescription } = criteriaOf(story);
-  // Stored suggestions are re-checked against the schema before they're shown.
-  const stored = SuggestionSchema.safeParse(row.readiness?.aiSuggestion);
-  const suggestion = stored.success ? stored.data : null;
-  const rewrite = suggestion ? scoreStory(rewriteAsStory(story, suggestion), settings) : null;
 
   const base = `/projects/${project.id}`;
   const finishedStory = isDone(story.status, doneStatusesOf(project));
@@ -179,20 +172,6 @@ export default async function StoryPage({ params, searchParams }: PageProps<"/pr
           </dl>
         </section>
       </div>
-
-      {/* AI is off unless ANTHROPIC_API_KEY is set; then the panel isn't shown at all (DECISIONS.md, 2026-10-02). */}
-      {aiConfigured && (
-        <div className="mt-6">
-          <AiSuggestionPanel
-            projectId={project.id}
-            storyId={row.id}
-            eligible={readiness.band !== "Ready"}
-            original={{ score: readiness.score, band: readiness.band }}
-            suggestion={suggestion}
-            rewriteScore={rewrite && { score: rewrite.score, band: rewrite.band }}
-          />
-        </div>
-      )}
 
       <RemoveSection
         title="Delete this story"

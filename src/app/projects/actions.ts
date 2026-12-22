@@ -177,8 +177,7 @@ export async function updateStory(projectId: string, storyId: string, _prev: For
     data: {
       ...fields,
       ...(textChanged && { editedAt: new Date() }),
-      // A changed story makes its old AI suggestion stale.
-      readiness: { upsert: { create: readiness, update: { ...readiness, aiSuggestion: Prisma.DbNull } } },
+      readiness: { upsert: { create: readiness, update: readiness } },
     },
   });
   await recordSprintChanges(project.id);

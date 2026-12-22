@@ -7,7 +7,6 @@ const EVENT_LABELS: Record<string, string> = {
   check_run: "Stories checked",
   import: "Imports",
   report_generated: "Reports opened",
-  ai_suggestion: "AI suggestions",
 };
 
 /**

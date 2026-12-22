@@ -50,8 +50,8 @@ export default function AboutPage() {
               and why, and automated tests on every release before it goes live.
             </p>
             <p>
-              Version 2 added refinement mode, shared backlogs and a live Jira connection with a nightly sync. AI rewrites
-              are built but switched off on the live site, so no story text is ever sent to an AI service.
+              Version 2 added refinement mode, shared backlogs and a live Jira connection with a nightly sync. There
+              are no AI features, so no story text is ever sent to an AI service.
             </p>
             <p>Every story, number and team name in the demo is invented.</p>
           </div>

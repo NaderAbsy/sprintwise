@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { aiConfigured } from "@/lib/server/ai";
 import { FEEDBACK_URL, GITHUB_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -34,7 +33,6 @@ export default function PrivacyPage() {
             How many Jira requests, imports and rule changes your account made in the last few minutes, to stop a runaway
             script. Just the counts, deleted after a day.
           </li>
-          {aiConfigured && <li>A count of how many AI suggestions you asked for each day, to enforce the daily limit.</li>}
           <li>
             A count per day of requests Sprintwise refused (too many sign-in attempts, a foreign origin, an account over its
             limits). Only the day and the kind: no IP address, user or detail. Deleted after 90 days.
@@ -123,19 +121,10 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2 className="text-base font-semibold text-foreground">AI suggestions</h2>
-        {aiConfigured ? (
-          <p className="mt-2">
-            When you ask for an AI rewrite, that story&apos;s text is sent to the Claude API from Anthropic to generate
-            the suggestion. Nothing is sent unless you click the button. Scores never use AI; they come from fixed
-            rules. Don&apos;t paste confidential or customer data.
-          </p>
-        ) : (
-          <p className="mt-2">
-            AI suggestions are switched off on this site, so no story text is sent to any AI service. Scores never use
-            AI; they come from fixed rules.
-          </p>
-        )}
+        <h2 className="text-base font-semibold text-foreground">AI</h2>
+        <p className="mt-2">
+          Sprintwise has no AI features, so no story text is sent to any AI service. Scores come from fixed rules.
+        </p>
       </section>
 
       <section>
