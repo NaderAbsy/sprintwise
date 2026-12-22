@@ -31,6 +31,16 @@ export type Release = {
 /** Newest first. Each entry matches a git tag and its GitHub release. */
 export const RELEASES: Release[] = [
   {
+    version: "v2.37",
+    date: "2026-12-22",
+    title: "No AI code left",
+    summary: "The AI rewrites that were never switched on here are gone from the code.",
+    items: [
+      "Sprintwise once had AI rewrites built in, always switched off on this site. The code is removed, along with the library it used, and the Privacy and About pages now say it plainly: there are no AI features, and no story text goes to any AI service.",
+      "Nothing you could see or use changes. Scores still come from the same nine fixed rules.",
+    ],
+  },
+  {
     version: "v2.36",
     date: "2026-12-22",
     title: "Room for the title on the home page",

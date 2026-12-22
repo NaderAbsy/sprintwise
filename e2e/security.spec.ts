@@ -69,7 +69,11 @@ test("the content security policy blocks nothing the app itself uses", async ({ 
   await page.getByRole("button", { name: /sample stories/i }).first().click();
   await expect(page.getByRole("link", { name: /TIDY-101/ })).toBeVisible();
   await page.getByRole("link", { name: /TIDY-101/ }).click();
-  await page.waitForLoadState("networkidle");
+  await expect(page.getByRole("link", { name: "Edit story" })).toBeVisible();
+  // Not "networkidle": on signed-in pages the browser can keep Next's background prefetches open after they're
+  // answered, so the network never counts as quiet. Clicks and saves work as normal meanwhile.
+  await page.reload();
+  await expect(page.getByRole("link", { name: "Edit story" })).toBeVisible();
   expect(blocked).toEqual([]);
   const csp = (await page.request.get("/")).headers()["content-security-policy"];
   expect(csp).toContain("connect-src 'self'");

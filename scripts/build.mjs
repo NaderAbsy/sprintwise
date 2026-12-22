@@ -48,7 +48,7 @@ function checkProductionEnvironment() {
   if (env.BETTER_AUTH_SECRET && env.BETTER_AUTH_SECRET.length < 32) problems.push("BETTER_AUTH_SECRET is shorter than 32 characters");
   if (env.CRON_SECRET && env.CRON_SECRET.length < 16) problems.push("CRON_SECRET is shorter than 16 characters");
   if (env.BETTER_AUTH_URL && !/^https:\/\/(?!localhost|127\.|\[::1\])/.test(env.BETTER_AUTH_URL)) problems.push("BETTER_AUTH_URL must be an https:// address that isn't localhost");
-  for (const name of ["ENABLE_TEST_SIGN_IN", "JIRA_FAKE", "AI_FAKE_RESPONSES"]) {
+  for (const name of ["ENABLE_TEST_SIGN_IN", "JIRA_FAKE"]) {
     if (env[name]) problems.push(`${name} is a test-only setting and must not be set`);
   }
   if (problems.length > 0) {

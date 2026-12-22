@@ -2,6 +2,15 @@
 
 One entry per decision: date, decision, options considered, reason. Newest first.
 
+## 2026-12-22 — v2.37: the switched-off AI rewrites are removed
+
+R-4 (rewrites) and R-5 (test scenarios) were built in October and never switched on for the live site, because every suggestion costs money and Sprintwise has no paid services. The code still needed looking after: the Anthropic SDK was due a major version (#91), and its settings and test flag had to be guarded in every deploy.
+
+- **Decision:** remove the panel, the action, the prompt, the SDK, the `AI_*` and `ANTHROPIC_*` settings and their tests. The code stays in the git history (last in v2.36) if a free or paid way to run it ever makes sense.
+- **Kept on purpose:** the `ai_usage` table and `readiness_results.aiSuggestion` column, marked unused in the schema. Dropping them deletes data and needs a migration for no gain.
+- **Privacy and About** say there are no AI features, instead of "switched off".
+- **Options considered:** keep it switched off (upkeep for code nobody can use); upgrade the SDK (the same upkeep, plus a major version to test with no real calls).
+
 ## 2026-12-22 — v2.36: the home checker's title gets its line back
 
 v2.34 put Type beside the title. In the two-column card that left the title box 133px wide on a desktop and 67px at 1024px, for an example title that needs 187px; phones cut it by a few pixels too. The tests checked that the page didn't scroll sideways, not that the title could be read. The title now takes the full width and Type sits on the line below, with its label beside it, so the card grows by one short line. At 1024px a full-width title was still 12px short, so between 1024px and 1279px the gap between the headline and the card is smaller and the card takes the space (a wider card alone pushed the headline onto a fifth line). The card's side padding is 4px tighter there too: Windows and Linux scroll bars take about 15px of the page, which CI caught and a Mac doesn't show. Options considered: a narrower Type box (still too little room at 1024px, even with Type gone the old column barely fits), or a narrower result column (wraps the nine checks). A test now measures all three example titles at seven widths from 320px to 1440px.

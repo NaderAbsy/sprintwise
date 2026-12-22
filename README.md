@@ -17,7 +17,7 @@ Paste a story, upload a CSV, or connect Jira Cloud to import, sync and send edit
 | --- | --- | --- |
 | 1 · Foundations | F-1 CI, F-3 GitHub sign-in, F-4 projects | Done, live |
 | 2 · Readiness rules | R-1 paste a story, R-2 CSV import, R-3 sorted backlog, R-6 rule settings | Done, live |
-| 3 · AI layer | R-4 rewrites, R-5 test scenarios | Built and tested, switched off on the live site; moved to v2 (see below) |
+| 3 · AI layer | R-4 rewrites, R-5 test scenarios | Built and tested, never switched on for the live site, removed in December 2026 (see below) |
 | 4 · Scope tracking | S-1 to S-4, S-6 | Done, live |
 | 5 · Report and polish | S-5, F-2 demo, L-2 accessibility, F-5 privacy | Done: S-5 report, F-2 demo with a sample sprint, F-5 [privacy](https://sprintwise.app/privacy) and [terms](https://sprintwise.app/terms) pages, L-2 accessibility (axe and keyboard tests) |
 | 6 · Launch | L-1, L-3 | Done: README, screenshots, demo video and usage counts |
@@ -65,7 +65,7 @@ The calls that shaped v1, with the reasoning in [DECISIONS.md](DECISIONS.md):
 
 - **CSV in v1, Jira in v2.** Jira's sign-in and API setup is where side projects stall. CSV import proves both halves of the product with no integration risk.
 - **Rules set the score; AI never does.** A rule-based score is the same for the same story every time, and every point lost has one reason you can explain.
-- **AI rewrites were built, tested, then switched off.** Suggestions cost about two US cents each on the Claude API. For a free tool with no budget, I kept the code and tests and moved the live feature to v2, rather than pay ongoing costs or show a half-working button. Setting `ANTHROPIC_API_KEY` turns it on.
+- **AI rewrites were built, tested, then left out.** Suggestions cost about two US cents each on the Claude API. For a free tool with no budget, I never switched them on for the live site, and later removed the code: unused, it still needed updates. It's in the git history before December 2026.
 - **An unestimated or oversized story can't be Ready.** Under the first version of the rules, a story with no estimate scored 80 and passed. The fix caps the band rather than changing the score, so every point lost still has exactly one reason.
 - **The baseline can't be edited.** If it could, every scope metric would be meaningless. A baseline locked by mistake can be undone until the first later snapshot is saved; after that, the only way to redo it is to delete the sprint.
 - **Built around a PO's week.** Plan with the team's real velocity and a warning before committing unready stories; tag why scope changed; share the report with stakeholders by link; watch trends across sprints. All rule-based, no AI and no running costs.
@@ -80,7 +80,6 @@ The calls that shaped v1, with the reasoning in [DECISIONS.md](DECISIONS.md):
 - Tailwind CSS 4
 - PostgreSQL through Prisma 7
 - Better Auth with GitHub sign-in
-- Claude API (Anthropic SDK) for optional AI suggestions, off unless a key is set
 - Papa Parse and Zod for CSV parsing and validation
 - Vitest, Playwright and axe for tests
 - Vercel and GitHub Actions for hosting and CI
@@ -168,7 +167,7 @@ CI runs all of these on every push and pull request (`.github/workflows/ci.yml`)
 | [Demo video script](docs/demo-video-script.md) | A timed shot list; `pnpm record-demo --voice` records it from a local build with a voice-over ([MP4](https://sprintwise.app/media/sprintwise-demo.mp4), [WebM](https://sprintwise.app/media/sprintwise-demo.webm)) |
 | [DECISIONS.md](DECISIONS.md) | Every decision with its options and reasons |
 
-**Usage counts (L-3):** `pnpm usage` prints anonymous event counts by month: checks run, imports, reports and AI suggestions. Point it at production with `DATABASE_URL="<Neon connection string>" pnpm usage`. The events table holds only an event type and a time: no user ids and no story text.
+**Usage counts (L-3):** `pnpm usage` prints anonymous event counts by month: checks run, imports and reports. Point it at production with `DATABASE_URL="<Neon connection string>" pnpm usage`. The events table holds only an event type and a time: no user ids and no story text.
 
 ## Feedback and visit counts
 
@@ -183,7 +182,6 @@ Report security problems privately through [GitHub's vulnerability reporting](ht
 - Snapshots record what changed and on which day, not who changed it. The Jira connection reads issues, not their change history.
 - Jira Cloud only (not Jira Data Center), up to 1,000 issues per search.
 - One owner per project: teammates can read a shared backlog or report link, but can't edit.
-- AI suggestions are built but switched off on the live site, to avoid running costs.
 
 ## License
 

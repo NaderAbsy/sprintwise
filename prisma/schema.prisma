@@ -168,7 +168,7 @@ model ReadinessResult {
   band         String
   /// What to fix (Finding[]: id, check, reason, points), then failed team checks.
   failedRules  Json
-  /// The last AI suggestion (rewrite + scenarios), if one was asked for.
+  /// Unused since the AI rewrites were removed (2026-12-22); kept so no stored data is dropped.
   aiSuggestion Json?
   rulesVersion Int
   /// The max points and vague words the score was calculated with.
@@ -271,7 +271,7 @@ model UsageEvent {
   @@map("usage_events")
 }
 
-/// Enforces the daily AI cap; kept apart from usage_events, which stays anonymous.
+/// Unused since the AI rewrites were removed (2026-12-22); kept so no stored data is dropped.
 model AiUsage {
   userId String
   user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)

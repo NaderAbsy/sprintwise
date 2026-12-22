@@ -128,8 +128,7 @@ export async function saveStories(
           where: { id: existing.get(story.key)!.id },
           data: {
             ...data,
-            // A changed story makes its old AI suggestion stale.
-            readiness: { upsert: { create: readiness, update: { ...readiness, aiSuggestion: Prisma.DbNull } } },
+            readiness: { upsert: { create: readiness, update: readiness } },
           },
         });
       }
