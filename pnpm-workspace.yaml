@@ -7,12 +7,18 @@ ignoredBuiltDependencies:
 onlyBuiltDependencies:
   - "@prisma/engines"
   - prisma
-# Patched versions of transitive dependencies (security advisories):
-# the Prisma CLI's deepmerge-ts and mysql2, and the sharp that kokoro-js
-# (demo voice, dev only) pulls in through @huggingface/transformers 3,
-# and the Prisma CLI's fast-uri (through @prisma/dev's ajv).
+# Patched versions of transitive dependencies (security advisories). Drop a
+# line once the package that pulls it in asks for a safe version by itself.
+# - The Prisma CLI's: deepmerge-ts, mysql2, effect, and fast-uri (through @prisma/dev's ajv)
+# - The Prisma CLI's and ESLint's: cross-spawn
+# - ESLint's: minimatch
+# - Dev only, from kokoro-js (the demo video's voice): sharp and tar
 overrides:
   deepmerge-ts: ^8.0.2
-  mysql2: ^3.24.5
+  mysql2: ^3.25.0
+  effect@<3.22.1: ^3.22.1
+  cross-spawn@<7.1.1: ^7.1.1
+  minimatch@>=7.4.0 <11.0.8: ^11.0.8
   sharp@<0.35.5: ^0.35.5
+  tar@<8.0.2: ^8.0.2
   fast-uri@>=3.0.0 <3.1.9: ^3.1.9
