@@ -1,0 +1,1 @@
+Is your story ready for the sprint? Sprintwise scores “Make checkout fast and easy” 25 out of 100, not ready: no acceptance criteria, no named user, vague words.

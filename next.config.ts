@@ -43,6 +43,10 @@ const nextConfig: NextConfig = {
     // Imports send only the ticked stories (up to 500); Vercel accepts request bodies up to 4.5 MB.
     serverActions: { bodySizeLimit: "4mb" },
   },
+  async redirects() {
+    // The preview image's address until v2.38: posts shared before then still point at it.
+    return [{ source: "/opengraph-image", destination: "/opengraph-image.png", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },

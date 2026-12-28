@@ -2,6 +2,14 @@
 
 One entry per decision: date, decision, options considered, reason. Newest first.
 
+## 2026-12-28 — v2.38: the link preview shows a scored story
+
+The old card said what Sprintwise is in thin type with four numbers, and couldn't be read at the size a phone shows it. The user asked for a new LinkedIn thumbnail and left the choice to the designer. The new one asks "Is your story ready for the sprint?" beside the home page's own vague example and its real score.
+
+- **Options considered:** the story card on a light background (blends into the feed), a four-row backlog (names too small on a phone), a bold headline with three bands (doesn't show the product). The choice joins the first and the last.
+- **A PNG drawn by `pnpm og-image`,** not `next/og`, which only has Geist in one weight. A test fails if that example's score stops being 25.
+- **The address is now `/opengraph-image.png`;** the old one redirects, so posts already shared keep a picture.
+
 ## 2026-12-22 — v2.37: the switched-off AI rewrites are removed
 
 R-4 (rewrites) and R-5 (test scenarios) were built in October and never switched on for the live site, because every suggestion costs money and Sprintwise has no paid services. The code still needed looking after: the Anthropic SDK was due a major version (#91), and its settings and test flag had to be guarded in every deploy.
