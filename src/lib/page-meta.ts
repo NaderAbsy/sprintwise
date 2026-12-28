@@ -8,7 +8,12 @@ import type { Metadata } from "next";
 export function pageMeta(path: string, title: string, description: string, { absolute = false } = {}): Metadata {
   const shown = absolute ? title : `${title} · Sprintwise`;
   // A page's own openGraph replaces the inherited one, image included, so the site's card is named again.
-  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: "Sprintwise: know your stories are ready before the sprint starts" };
+  const image = {
+    url: "/opengraph-image.png",
+    width: 1200,
+    height: 630,
+    alt: "Is your story ready for the sprint? Sprintwise scores “Make checkout fast and easy” 25 out of 100, not ready: no acceptance criteria, no named user, vague words.",
+  };
   return {
     title: absolute ? { absolute: title } : title,
     description,

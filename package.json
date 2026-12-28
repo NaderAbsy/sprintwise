@@ -18,7 +18,8 @@
     "postinstall": "prisma generate",
     "screenshots": "SCREENSHOTS=1 playwright test --grep @screenshots",
     "usage": "node --env-file-if-exists=.env scripts/usage.mjs",
-    "record-demo": "node scripts/record-demo.mjs"
+    "record-demo": "node scripts/record-demo.mjs",
+    "og-image": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

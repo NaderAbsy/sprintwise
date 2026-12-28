@@ -11,9 +11,16 @@ const isPng = async (page: Page, path: string) => {
 test("public pages point link previews at the Sprintwise card", async ({ page }) => {
   await page.goto("/");
   const image = await page.locator('meta[property="og:image"]').getAttribute("content");
-  expect(image).toContain("/opengraph-image");
+  expect(image).toContain("/opengraph-image.png");
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
   expect(await isPng(page, new URL(image!).pathname + new URL(image!).search)).toBe(true);
+  // Posts shared before v2.38 point at the old address.
+  expect(await isPng(page, "/opengraph-image")).toBe(true);
+  // The picture shows this example's score, so it has to stay true (scripts/og-image.mjs).
+  const checker = page.locator(".card", { has: page.getByLabel("Story title") });
+  await expect(checker.getByLabel("Story title")).toHaveValue("Make checkout fast and easy");
+  await expect(checker.getByText("25 out of 100")).toBeVisible();
+  await expect(checker.getByText("Not ready")).toBeVisible();
 });
 
 test("a shared backlog has its own preview, gone once sharing is off", async ({ page }) => {

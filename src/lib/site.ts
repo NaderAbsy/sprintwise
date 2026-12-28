@@ -31,6 +31,15 @@ export type Release = {
 /** Newest first. Each entry matches a git tag and its GitHub release. */
 export const RELEASES: Release[] = [
   {
+    version: "v2.38",
+    date: "2026-12-28",
+    title: "A new picture for shared links",
+    summary: "A Sprintwise link pasted into LinkedIn, Slack or Teams now shows a scored story.",
+    items: [
+      "The picture shows a vague story, its score and three reasons it isn't ready, in type large enough to read on a phone. Shared backlogs and sprint reports keep their own previews.",
+    ],
+  },
+  {
     version: "v2.37",
     date: "2026-12-22",
     title: "No AI code left",
